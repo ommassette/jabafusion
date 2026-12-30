@@ -207,18 +207,25 @@ body{
 }
 
 /* ============================================================
-   RESPONSIVE — HERO + NAV
+   RESPONSIVE — HERO + NAV (TABLET & MOBILE ONLY)
    ============================================================ */
+@media (max-width: 1024px) and (min-width: 901px){
+  .nav__logo{ height: clamp(84px, 11vh, 128px); }
+  .hero__title{ font-size: clamp(2rem, 3.8vw, 3.1rem); }
+  .hero__item{ max-width: min(44vw, 440px); max-height: 58vh; }
+}
+
 @media (max-width: 900px){
   .hero{
-    height: 100svh;
-    min-height: 660px;
+    height: auto;
+    min-height: 100svh;
   }
   .hero__carousel,
   .hero__carousel .carousel-inner,
   .hero__carousel .carousel-item,
   .hero__slide{
-    height: 100%;
+    height: auto;
+    min-height: 100svh;
   }
   .hero__center{
     padding: clamp(210px, 28vh, 270px) 6vw clamp(120px, 17vh, 165px);
@@ -245,6 +252,10 @@ body{
     max-width: min(68vw, 340px);
     max-height: 40vh;
   }
+}
+
+@media (max-width: 768px) and (min-width: 641px){
+  .nav__logo{ height: clamp(80px, 11vh, 116px); }
 }
 
 @media (max-width: 640px){
@@ -447,7 +458,12 @@ body{
   color: var(--ink);
 }
 
-/* ---------- responsive — collection (mobile) ---------- */
+/* ---------- responsive — collection (tablet & mobile only) ---------- */
+@media (max-width: 1024px) and (min-width: 721px){
+  .collection{ --dome: clamp(740px, 140vmin, 1320px); }
+  .collection__thumb{ height: clamp(240px, 38vh, 420px); }
+}
+
 @media (max-width: 720px){
   .collection{
     --dome: clamp(540px, 92svh, 1100px);
@@ -455,11 +471,9 @@ body{
     min-height: 0;
     padding-top: clamp(20px, 3.5vh, 36px);
     padding-inline: clamp(14px, 4vw, 24px);
-    /* mobile: fully white section, no black band behind the bottles */
     background: #fff;
   }
 
-  /* dome is unnecessary once the whole section is white */
   .collection__dome{ display: none; }
 
   .collection__items{
@@ -468,7 +482,6 @@ body{
     padding-inline: 8px;
   }
 
-  /* all three thumbs share the same size, bottoms levelled */
   .collection__thumb{
     height: clamp(118px, 19vh, 175px);
     max-width: 24vw;
@@ -612,9 +625,24 @@ body{
   color: #fff;
 }
 
-/* ---------- responsive — atelier (mobile) ---------- */
+/* ---------- responsive — atelier (tablet & mobile only) ---------- */
+@media (max-width: 1024px) and (min-width: 721px){
+  .atelier{ --dome: clamp(500px, 78vmin, 760px); }
+  .atelier__grid{
+    column-gap: clamp(28px, 5vw, 64px);
+  }
+  .atelier__block{
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
+
 @media (max-width: 720px){
-  .atelier{ --dome: clamp(440px, 95vmin, 720px); }
+  .atelier{
+    --dome: 130vw;
+    padding-bottom: clamp(48px, 8vh, 96px);
+  }
 
   .atelier::before{
     left: 0; right: 0;
@@ -629,21 +657,33 @@ body{
     background: var(--coral);
   }
 
+  .atelier__dome{
+    display: block;
+    width: var(--dome);
+    height: 360px;
+    border-radius: 50%;
+    transform: translate(-50%, -45%);
+  }
+
   .atelier__title{
-    top: calc(var(--dome) * 0.14);
-    max-width: 16ch;
-    font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+    top: clamp(36px, 8vw, 60px);
+    max-width: min(16ch, calc(100% - var(--edge) * 2));
+    font-size: clamp(1.65rem, 6.2vw, 2.35rem);
   }
 
   .atelier__grid{
-    grid-template-columns: 1fr;
-    gap: clamp(24px, 5vh, 44px);
-    padding-top: calc(var(--dome) / 2 + clamp(28px, 4vh, 56px));
-    padding-bottom: clamp(48px, 8vh, 96px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(36px, 7vh, 64px);
+    padding-top: calc(198px + clamp(44px, 9vw, 84px));
+    padding-bottom: 0;
+  }
+  .atelier__block{
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .atelier__block--left,
   .atelier__block--right{
-    justify-self: start;
+    justify-self: stretch;
     text-align: left;
     max-width: 100%;
   }
@@ -655,11 +695,22 @@ body{
 }
 
 @media (max-width: 420px){
-  .atelier{ --dome: clamp(380px, 100vmin, 520px); }
-  .atelier__title{ font-size: clamp(1.6rem, 7.5vw, 2.1rem); }
-  .atelier__grid{
-    padding-top: calc(var(--dome) / 2 + clamp(24px, 3.5vh, 44px));
+  .atelier{
+    --dome: 140vw;
   }
+  .atelier__dome{
+    height: 320px;
+  }
+  .atelier__title{
+    top: clamp(30px, 7.5vw, 48px);
+    font-size: clamp(1.45rem, 6.5vw, 2rem);
+  }
+  .atelier__grid{
+    padding-top: calc(176px + clamp(40px, 8vw, 68px));
+    gap: clamp(32px, 6vh, 52px);
+  }
+  .atelier__subtitle{ font-size: 1.35rem; }
+  .atelier__text{ font-size: 0.96rem; }
 }
 
 /* ============================================================
@@ -896,7 +947,13 @@ body{
   --cta-text:  #ffffff;
 }
 
-/* ---------- responsive — boutique ---------- */
+/* ---------- responsive — boutique (tablet & mobile only) ---------- */
+@media (max-width: 1024px) and (min-width: 901px){
+  .buy__inner{ grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .buy__info{ grid-template-columns: minmax(0, 1fr); }
+  .buy__col--price{ text-align: left; }
+}
+
 @media (max-width: 900px){
   .buy{
     height: auto;
@@ -904,7 +961,7 @@ body{
     padding: clamp(56px, 8vh, 110px) var(--edge);
   }
   .buy__inner{
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(28px, 4vh, 48px);
   }
   .buy__carousel{
@@ -913,7 +970,7 @@ body{
     margin-inline: auto;
   }
   .buy__info{
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(20px, 3vh, 32px);
   }
 }
@@ -927,6 +984,7 @@ body{
   }
   .buy__stage{ border-radius: 16px; }
   .buy__ingredients{ padding: 16px 18px; }
+  .buy__ingredient{ white-space: normal; }
   .buy__price{ margin-bottom: 18px; }
   .buy__cta{
     display: block;
